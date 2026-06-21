@@ -1,0 +1,302 @@
+/* src/components/Newsletter/Newsletter.css */
+.newsletter {
+  position: relative;
+  background: var(--gradient-dark);
+  overflow: hidden;
+  padding: 80px 0;
+  min-height: 600px;
+}
+
+/* ===== Background Model Images - Box Collage Style ===== */
+.newsletter__bg-models {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.newsletter__bg-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.newsletter__bg-item {
+  position: relative;
+  pointer-events: none;
+  border-radius: 14px;
+  overflow: hidden;
+  opacity: 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  filter: grayscale(0.2) brightness(0.6) contrast(0.9);
+}
+
+.newsletter__bg-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.newsletter__bg-item-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+}
+
+/* Gradient overlay matching theme colors */
+.newsletter__bg-item-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 40%, 
+    rgba(0, 151, 157, 0.25) 0%, 
+    rgba(249, 115, 22, 0.15) 30%,
+    rgba(0, 0, 0, 0.4) 65%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+.newsletter__bg-item-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+/* Decorative overlay - matching theme */
+.newsletter__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, 
+    transparent 20%, 
+    rgba(15, 23, 42, 0.3) 60%,
+    rgba(15, 23, 42, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== Main Card ===== */
+.newsletter__card {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  padding: 64px 48px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Card gradient overlay - matching theme */
+.newsletter__card-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, 
+    rgba(0, 151, 157, 0.08) 0%, 
+    rgba(249, 115, 22, 0.04) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.newsletter__eyebrow {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--teal-light);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.newsletter__title {
+  color: var(--white);
+  font-size: clamp(26px, 4vw, 38px);
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.newsletter__title .text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.newsletter__subtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15.5px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.newsletter__form {
+  display: flex;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.newsletter__form input {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: 14px;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.newsletter__form input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.newsletter__form input:focus {
+  border-color: var(--teal-light);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(0, 151, 157, 0.08);
+}
+
+.newsletter__form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 30px rgba(15, 23, 42, 0.9) inset !important;
+  -webkit-text-fill-color: white !important;
+}
+
+.newsletter__btn {
+  flex-shrink: 0;
+  min-width: 150px;
+  background: var(--gradient-brand);
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  padding: 15px 30px;
+  border-radius: var(--radius-full);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 151, 157, 0.15);
+}
+
+.newsletter__btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 30px rgba(0, 151, 157, 0.25);
+}
+
+.newsletter__btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.newsletter__fineprint {
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .newsletter__bg-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+    padding: 16px;
+  }
+  
+  .newsletter__bg-item {
+    opacity: 0.08 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .newsletter {
+    padding: 50px 0;
+    min-height: 500px;
+  }
+  
+  .newsletter__card {
+    padding: 40px 24px;
+    margin: 0 16px;
+  }
+  
+  .newsletter__form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+  
+  .newsletter__btn {
+    min-width: 100%;
+  }
+  
+  .newsletter__bg-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .newsletter__bg-item {
+    opacity: 0.06 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .newsletter {
+    padding: 40px 0;
+    min-height: 450px;
+  }
+  
+  .newsletter__card {
+    padding: 28px 16px;
+    border-radius: var(--radius-md);
+    margin: 0 12px;
+  }
+  
+  .newsletter__title {
+    font-size: 22px;
+  }
+  
+  .newsletter__subtitle {
+    font-size: 14px;
+  }
+  
+  .newsletter__form input {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  
+  .newsletter__btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  
+  .newsletter__bg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+  
+  .newsletter__bg-item {
+    opacity: 0.04 !important;
+  }
+}

@@ -1,0 +1,32 @@
+/* src/components/Logo/Logo.css */
+.zyvo-logo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.zyvo-logo:hover .zyvo-logo__wordmark {
+  opacity: 0.8 !important;
+}
+
+.zyvo-logo--dark .zyvo-logo__wordmark {
+  color: #4dd9de;
+  border-left-color: rgba(77, 217, 222, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .zyvo-logo__wordmark {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .zyvo-logo__mark {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}

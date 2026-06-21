@@ -1,0 +1,17 @@
+.cursor-glow {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 151, 157, 0.12) 0%, rgba(249, 115, 22, 0.06) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}

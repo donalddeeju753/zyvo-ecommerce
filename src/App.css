@@ -1,0 +1,322 @@
+/* src/App.css */
+.App {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Splash Screen - White Background ===== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  animation: splashFadeOut 3.3s ease forwards;
+}
+
+@keyframes splashFadeOut {
+  0% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ===== Soft Gradient Background - Higher Opacity ===== */
+.splash-screen__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.splash-screen__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+
+.splash-screen__glow--1 {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -150px;
+  background: radial-gradient(circle, rgba(0, 151, 157, 0.35), transparent);
+  opacity: 0.35;
+  animation: splashGlowFloat 4s ease-in-out infinite;
+}
+
+.splash-screen__glow--2 {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28), transparent);
+  opacity: 0.28;
+  animation: splashGlowFloat 4.5s ease-in-out infinite reverse;
+}
+
+.splash-screen__glow--3 {
+  width: 350px;
+  height: 350px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 151, 157, 0.2), transparent);
+  opacity: 0.2;
+  animation: splashGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes splashGlowFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.1); }
+}
+
+@keyframes splashGlowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.25; }
+}
+
+/* ===== Splash Content ===== */
+.splash-screen__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  animation: splashContentZoom 3s ease forwards;
+}
+
+@keyframes splashContentZoom {
+  0% { 
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  15% { 
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  30% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  85% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+.splash-screen__logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Big Logo Styles - Dark Mode for White Background ===== */
+.splash-screen .zyvo-logo__letter {
+  font-size: 100px !important;
+  font-weight: 900 !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
+  animation: splashLetterPulse 2s ease-in-out infinite;
+}
+
+.splash-screen .zyvo-logo__mark {
+  width: 100px !important;
+  height: 100px !important;
+  margin-right: 10px !important;
+  animation: splashLogoPulse 2s ease-in-out infinite;
+}
+
+.splash-screen .zyvo-logo__wordmark {
+  font-size: 22px !important;
+  color: #00979D !important;
+  opacity: 0.4 !important;
+  animation: splashWordmarkPulse 2s ease-in-out infinite;
+}
+
+@keyframes splashLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes splashLetterPulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+@keyframes splashWordmarkPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* ===== Tagline ===== */
+.splash-screen__tagline {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  color: #0f172a;
+  opacity: 0.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ===== Loader ===== */
+.splash-screen__loader {
+  width: 280px;
+  height: 3px;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.splash-screen__loader-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-brand);
+  border-radius: 3px;
+  animation: splashLoader 3s linear forwards;
+}
+
+@keyframes splashLoader {
+  0% { width: 0%; }
+  20% { width: 20%; }
+  40% { width: 45%; }
+  60% { width: 70%; }
+  80% { width: 88%; }
+  100% { width: 100%; }
+}
+
+/* ===== App Content ===== */
+.app-content {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.app-content--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-content--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .splash-screen .zyvo-logo__letter {
+    font-size: 72px !important;
+  }
+  
+  .splash-screen .zyvo-logo__mark {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  
+  .splash-screen .zyvo-logo__wordmark {
+    font-size: 18px !important;
+  }
+  
+  .splash-screen__tagline {
+    font-size: 16px;
+  }
+  
+  .splash-screen__glow--1 {
+    opacity: 0.25;
+  }
+  
+  .splash-screen__glow--2 {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .splash-screen .zyvo-logo__letter {
+    font-size: 56px !important;
+  }
+  
+  .splash-screen .zyvo-logo__mark {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  
+  .splash-screen .zyvo-logo__wordmark {
+    font-size: 14px !important;
+  }
+  
+  .splash-screen__tagline {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  
+  .splash-screen__loader {
+    width: 200px;
+  }
+  
+  .splash-screen__glow--1 {
+    width: 350px;
+    height: 350px;
+    opacity: 0.2;
+  }
+  
+  .splash-screen__glow--2 {
+    width: 280px;
+    height: 280px;
+    opacity: 0.18;
+  }
+}
+
+@media (max-width: 480px) {
+  .splash-screen .zyvo-logo__letter {
+    font-size: 38px !important;
+  }
+  
+  .splash-screen .zyvo-logo__mark {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  
+  .splash-screen .zyvo-logo__wordmark {
+    font-size: 11px !important;
+  }
+  
+  .splash-screen__tagline {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  
+  .splash-screen__loader {
+    width: 140px;
+  }
+  
+  .splash-screen__glow--1 {
+    width: 220px;
+    height: 220px;
+    top: -100px;
+    right: -80px;
+    opacity: 0.15;
+  }
+  
+  .splash-screen__glow--2 {
+    width: 180px;
+    height: 180px;
+    bottom: -80px;
+    left: -60px;
+    opacity: 0.12;
+  }
+  
+  .splash-screen__glow--3 {
+    width: 150px;
+    height: 150px;
+    opacity: 0.1;
+  }
+}

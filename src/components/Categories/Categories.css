@@ -1,0 +1,345 @@
+/* src/components/Categories/Categories.css */
+.categories {
+  background: var(--bg-light);
+  padding: 80px 0;
+}
+
+.categories__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  transition: all 0.3s ease;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 151, 157, 0.06);
+}
+
+.categories__view-all:hover {
+  background: rgba(0, 151, 157, 0.12);
+  transform: translateX(4px);
+  gap: 12px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.cat-card {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 20px 24px;
+  text-align: center;
+  border: 2px solid rgba(15, 23, 42, 0.06);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Live Running Outline Animation - Clockwise ===== */
+.cat-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-lg);
+  padding: 2px;
+  background: var(--gradient-brand);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+  animation: borderRotateClockwise 4s linear infinite;
+}
+
+@keyframes borderRotateClockwise {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== Second Layer - Dashed Running Border ===== */
+.cat-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-lg);
+  border: 2px dashed transparent;
+  opacity: 0.3;
+  pointer-events: none;
+  border-color: var(--teal);
+  animation: dashMoveClockwise 3s linear infinite;
+}
+
+@keyframes dashMoveClockwise {
+  0% {
+    stroke-dashoffset: 0;
+    border-color: var(--teal);
+  }
+  25% {
+    border-color: var(--orange);
+  }
+  50% {
+    border-color: var(--teal);
+  }
+  75% {
+    border-color: var(--orange);
+  }
+  100% {
+    stroke-dashoffset: -20;
+    border-color: var(--teal);
+  }
+}
+
+/* ===== Glowing border on active ===== */
+.cat-card--active {
+  border-color: transparent;
+}
+
+.cat-card--active::before {
+  opacity: 1;
+}
+
+/* Hover background overlay */
+.cat-card__hover-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: var(--radius-lg);
+  transform: scale(0.95);
+}
+
+.cat-card:hover .cat-card__hover-bg {
+  opacity: 0.03;
+  transform: scale(1);
+}
+
+/* Glow effect */
+.cat-card__glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  filter: blur(60px);
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.cat-card:hover .cat-card__glow {
+  opacity: 0.15;
+}
+
+.cat-card--active .cat-card__glow {
+  opacity: 0.2;
+}
+
+/* Icon */
+.cat-card__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-card:hover .cat-card__icon {
+  transform: scale(1.1) rotate(-6deg) translateY(-2px);
+}
+
+/* Title */
+.cat-card__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+/* Count */
+.cat-card__count {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+}
+
+/* Arrow - appears on hover */
+.cat-card__arrow {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s ease;
+  color: var(--teal-dark);
+  background: rgba(0, 151, 157, 0.08);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cat-card:hover .cat-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cat-card--active .cat-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Category items count badge - subtle */
+.cat-card__count-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.cat-card:hover .cat-card__count-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1080px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  
+  .categories__view-all {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .categories {
+    padding: 50px 0;
+  }
+  
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .cat-card {
+    padding: 24px 14px 18px;
+    min-height: 160px;
+  }
+  
+  .cat-card__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+  
+  .cat-card__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .cat-card__title {
+    font-size: 14px;
+  }
+  
+  .cat-card__arrow {
+    display: none;
+  }
+  
+  .cat-card__hover-bg {
+    display: none;
+  }
+  
+  .cat-card::before,
+  .cat-card::after {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 380px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .cat-card {
+    padding: 16px 10px 14px;
+    min-height: 130px;
+    border-radius: var(--radius-md);
+  }
+  
+  .cat-card__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+  
+  .cat-card__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .cat-card__title {
+    font-size: 12px;
+  }
+  
+  .cat-card__count {
+    font-size: 10px;
+  }
+  
+  .cat-card::before,
+  .cat-card::after {
+    opacity: 0.2;
+  }
+}

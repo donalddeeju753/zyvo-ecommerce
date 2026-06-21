@@ -1,0 +1,666 @@
+/* src/components/OfferBanner/OfferBanner.css */
+.offer-banner {
+  padding: 40px 0 60px;
+}
+
+.offer-banner__wrapper {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  background: #0f172a;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===== Card ===== */
+.offer-banner__card {
+  position: relative;
+  min-height: 420px;
+  padding: 56px 56px 56px 480px;
+  background: linear-gradient(135deg, #0f172a 0%, #1a2a4a 40%, #2d1b3d 100%);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.6s ease;
+}
+
+/* ===== Background Decorations ===== */
+.offer-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.offer-banner__circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  transition: all 0.6s ease;
+}
+
+.offer-banner__circle--1 {
+  width: 550px;
+  height: 550px;
+  top: -200px;
+  right: -80px;
+  animation: circleFloat 15s ease-in-out infinite;
+}
+
+.offer-banner__circle--2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: 250px;
+  animation: circleFloat 18s ease-in-out infinite reverse;
+}
+
+@keyframes circleFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -40px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.9); }
+}
+
+/* ===== Product Image ===== */
+.offer-banner__image {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 350px;
+  height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.offer-banner__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.offer-banner__card:hover .offer-banner__image img {
+  transform: scale(1.06);
+}
+
+.offer-banner__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%);
+  pointer-events: none;
+}
+
+.offer-banner__brand-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.offer-banner__image-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  text-transform: uppercase;
+}
+
+/* ===== Content ===== */
+.offer-banner__content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+/* ===== Badges ===== */
+.offer-banner__badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.offer-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.offer-banner__badge--flash {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.25);
+  color: #F97316;
+}
+
+.offer-banner__badge--limited {
+  background: rgba(0, 151, 157, 0.15);
+  border-color: rgba(0, 151, 157, 0.25);
+  color: #00979D;
+}
+
+/* ===== Main Content ===== */
+.offer-banner__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-banner__discount-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.offer-banner__discount-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.offer-banner__discount-value {
+  font-size: clamp(56px, 6vw, 76px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #00979D, #F97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.offer-banner__product-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+
+.offer-banner__title {
+  margin-bottom: 14px;
+}
+
+.offer-banner__title-text {
+  display: block;
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.offer-banner__subtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+/* ===== Actions ===== */
+.offer-banner__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.offer-banner__cta {
+  background: linear-gradient(135deg, #00979D, #F97316);
+  background-image: none;
+  color: var(--white);
+  box-shadow: 0 8px 35px rgba(0, 151, 157, 0.35);
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.offer-banner__cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 45px rgba(0, 151, 157, 0.45);
+}
+
+.offer-banner__cta-outline {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.offer-banner__cta-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--teal-light);
+  color: var(--teal-light);
+  transform: translateY(-3px);
+}
+
+/* ===== Trust Indicators ===== */
+.offer-banner__trust {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.offer-banner__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.offer-banner__trust-item svg {
+  color: var(--teal-light);
+  opacity: 0.5;
+}
+
+/* ===== Navigation Dots ===== */
+.offer-banner__dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.offer-banner__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  padding: 0;
+}
+
+.offer-banner__dot:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.2);
+}
+
+.offer-banner__dot--active {
+  background: #00979D;
+  width: 32px;
+  border-radius: 5px;
+}
+
+/* ===== Navigation Arrows ===== */
+.offer-banner__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.offer-banner__arrow:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-50%) scale(1.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.offer-banner__arrow--prev {
+  left: 20px;
+}
+
+.offer-banner__arrow--next {
+  right: 20px;
+}
+
+.offer-banner__arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* ===== Progress Bar ===== */
+.offer-banner__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.offer-banner__progress-bar {
+  height: 100%;
+  width: 0%;
+  transition: none;
+  border-radius: 2px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .offer-banner__wrapper {
+    max-width: 100%;
+  }
+
+  .offer-banner__card {
+    padding: 48px 40px 48px 400px;
+    min-height: 380px;
+  }
+
+  .offer-banner__image {
+    width: 300px;
+    height: 360px;
+    left: 40px;
+  }
+
+  .offer-banner__content {
+    max-width: 480px;
+  }
+
+  .offer-banner__title-text {
+    font-size: 32px;
+  }
+
+  .offer-banner__discount-value {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .offer-banner__card {
+    padding: 40px 32px 40px 340px;
+    min-height: 350px;
+  }
+
+  .offer-banner__image {
+    width: 250px;
+    height: 300px;
+    left: 32px;
+  }
+
+  .offer-banner__content {
+    max-width: 420px;
+  }
+
+  .offer-banner__title-text {
+    font-size: 28px;
+  }
+
+  .offer-banner__discount-value {
+    font-size: 52px;
+  }
+
+  .offer-banner__subtitle {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .offer-banner {
+    padding: 20px 0 40px;
+  }
+
+  .offer-banner__wrapper {
+    border-radius: 20px;
+  }
+
+  .offer-banner__card {
+    padding: 24px 20px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .offer-banner__image {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 340px;
+    height: 220px;
+    margin: 0 auto 20px;
+    border-radius: 16px;
+  }
+
+  .offer-banner__brand-badge {
+    top: 12px;
+    left: 12px;
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  .offer-banner__image-badge {
+    top: 12px;
+    right: 12px;
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .offer-banner__content {
+    max-width: 100%;
+  }
+
+  .offer-banner__subtitle {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .offer-banner__badges {
+    justify-content: center;
+  }
+
+  .offer-banner__discount-wrap {
+    justify-content: center;
+  }
+
+  .offer-banner__discount-value {
+    font-size: 52px;
+  }
+
+  .offer-banner__title-text {
+    font-size: 28px;
+  }
+
+  .offer-banner__actions {
+    justify-content: center;
+  }
+
+  .offer-banner__trust {
+    justify-content: center;
+  }
+
+  .offer-banner__arrow {
+    display: none;
+  }
+
+  .offer-banner__dots {
+    bottom: 14px;
+    gap: 8px;
+  }
+
+  .offer-banner__dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .offer-banner__dot--active {
+    width: 24px;
+  }
+
+  .offer-banner__progress {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .offer-banner {
+    padding: 12px 0 32px;
+  }
+
+  .offer-banner__wrapper {
+    border-radius: 16px;
+  }
+
+  .offer-banner__card {
+    padding: 16px 14px;
+    border-radius: 16px;
+    min-height: auto;
+  }
+
+  .offer-banner__image {
+    height: 180px;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+
+  .offer-banner__brand-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+  }
+
+  .offer-banner__image-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .offer-banner__badges {
+    gap: 6px;
+  }
+
+  .offer-banner__badge {
+    font-size: 9px;
+    padding: 3px 10px;
+  }
+
+  .offer-banner__discount-value {
+    font-size: 40px;
+  }
+
+  .offer-banner__discount-label {
+    font-size: 14px;
+  }
+
+  .offer-banner__title-text {
+    font-size: 22px;
+  }
+
+  .offer-banner__product-name {
+    font-size: 13px;
+  }
+
+  .offer-banner__subtitle {
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .offer-banner__cta,
+  .offer-banner__cta-outline {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .offer-banner__actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .offer-banner__trust {
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 16px;
+  }
+
+  .offer-banner__trust-item {
+    font-size: 11px;
+  }
+
+  .offer-banner__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .offer-banner__dot--active {
+    width: 18px;
+  }
+
+  .offer-banner__circle--1,
+  .offer-banner__circle--2 {
+    width: 180px;
+    height: 180px;
+    filter: blur(60px);
+    opacity: 0.25;
+  }
+
+  .offer-banner__circle--1 {
+    top: -100px;
+    right: -60px;
+  }
+
+  .offer-banner__circle--2 {
+    bottom: -80px;
+    left: 100px;
+  }
+
+  .offer-banner__progress {
+    display: none;
+  }
+}
